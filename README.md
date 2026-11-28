@@ -175,3 +175,31 @@ Hecho con ❤️ para la comunidad gamer
 允许个人自用与 Fork。
 ## 💬 反馈
 疑问与 Bug 请提交 Issue。
+
+
+## CORS
+
+Maquina-V5 supports configurable CORS — **do not use `*` in production**.
+
+### Safe Default (dev only)
+```yaml
+repo:
+  cors:
+    allowed-origins: "*"  # OK for local dev only
+```
+
+### Production
+```yaml
+repo:
+  cors:
+    allowed-origins:
+      - https://Maquina-V5.example.com
+      - https://admin.Maquina-V5.example.com
+    allowed-methods: GET,POST,PUT,DELETE,PATCH,OPTIONS
+    allowed-headers: Authorization,Content-Type,X-Request-ID
+    allow-credentials: true
+    max-age: 3600
+```
+
+### Preflight
+`OPTIONS` requests return `204 No Content` with CORS headers — no controller needed.
